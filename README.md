@@ -17,6 +17,12 @@ Use `--threshold` to change the minimum absolute z-score that flags a reading. T
 python src/main.py --threshold 10
 ```
 
+Use `--output` to save the PNG to a different path. The parent directory must already exist, and an explicit output path will not overwrite an existing file.
+
+```bash
+python src/main.py --output temperature-anomalies.png
+```
+
 ## Test
 
 ```bash

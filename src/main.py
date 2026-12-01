@@ -26,6 +26,10 @@ def main():
         "--threshold", type=positive_threshold, default=2.5,
         help="minimum absolute z-score to flag (default: %(default)s)",
     )
+    parser.add_argument(
+        "--output", type=Path, metavar="PATH",
+        help="save the PNG to a new file instead of anomalies.png",
+    )
     args = parser.parse_args()
 
     rng = np.random.default_rng(7)
@@ -43,8 +47,17 @@ def main():
     plt.legend()
     plt.tight_layout()
 
-    output = Path("anomalies.png")
-    plt.savefig(output, dpi=150)
+    output = args.output if args.output is not None else Path("anomalies.png")
+    if args.output is None:
+        plt.savefig(output, dpi=150)
+    else:
+        try:
+            with output.open("xb") as plot_file:
+                plt.savefig(plot_file, format="png", dpi=150)
+        except FileExistsError:
+            parser.exit(1, f"{parser.prog}: output already exists: {output}\n")
+        except OSError as error:
+            parser.exit(1, f"{parser.prog}: could not save plot: {error}\n")
     print(f"Detected {len(anomaly_indexes)} anomalies at indexes: {anomaly_indexes}")
     print(f"Plot saved to {output.resolve()}")
 
