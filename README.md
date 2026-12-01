@@ -11,6 +11,12 @@ python src/main.py
 
 The script prints anomaly indexes and writes `anomalies.png` in the current directory. Its synthetic data is generated with a fixed random seed, so the result is repeatable.
 
+Use `--threshold` to change the minimum absolute z-score that flags a reading. The default is `2.5`; larger values make detection less sensitive. The value must be finite and greater than zero.
+
+```bash
+python src/main.py --threshold 10
+```
+
 ## Test
 
 ```bash
